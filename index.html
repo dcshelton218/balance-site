@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance: The Plan</title>
+<meta name="description" content="Download Balance: The Plan for Windows and macOS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #eef1f5;
+    --ink: #1e2733;
+    --line: #d3d9e2;
+    --card: #f9fafc;
+    --accent: #4a6382;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    padding: 48px 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { width: 100%; max-width: 720px; text-align: center; }
+  h1 {
+    font-family: "Fraunces", Georgia, serif; font-weight: 600;
+    font-size: clamp(48px, 9vw, 96px); line-height: 1.02; letter-spacing: -.02em;
+    margin: 0 0 56px;
+  }
+  .downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .dl {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 28px 24px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+  }
+  .dl.recommended { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(74,99,130,.15); }
+  .dl svg { width: 40px; height: 40px; }
+  .btn {
+    display: inline-flex; justify-content: center; align-items: center; width: 100%;
+    background: var(--ink); color: #fff; text-decoration: none; font-weight: 600;
+    padding: 12px 18px; border-radius: 10px; transition: background .2s;
+  }
+  .dl.recommended .btn { background: var(--accent); }
+  .btn:hover { background: #0f151d; }
+  .dl.recommended .btn:hover { background: #3a506b; }
+  .btn[aria-disabled="true"] { background: #b4bcc8; pointer-events: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Balance: The Plan</h1>
+
+  <div class="downloads">
+    <div class="dl" data-os="mac">
+      <svg viewBox="0 0 24 24" role="img" aria-label="macOS"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.200-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.900.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-4zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>
+      <a class="btn" id="btn-mac" href="#">Download for Mac</a>
+    </div>
+
+    <div class="dl" data-os="win">
+      <svg viewBox="0 0 24 24" role="img" aria-label="Windows"><path fill="currentColor" d="M3 5.1 10.4 4v7.2H3V5.1zm0 13.8 7.4 1.1v-7.1H3v6zm8.3 1.2L21 21.5v-8.6h-9.7v7.2zm0-16.2v7.3H21V2.5l-9.7 1.4z"/></svg>
+      <a class="btn" id="btn-win" href="#">Download for Windows</a>
+    </div>
+  </div>
+</main>
+
+<script>
+  /* ===== Paste your download links here ===== */
+  const CONFIG = {
+    macUrl: "",   // e.g. https://github.com/YOU/REPO/releases/latest/download/Balance.dmg
+    winUrl: "https://github.com/dcshelton218/balance-releases/releases/latest/download/Balance-windows-x64.zip"    // e.g. https://github.com/YOU/REPO/releases/latest/download/Balance-Setup.exe
+  };
+  /* ========================================== */
+
+  function setLink(id, url) {
+    const el = document.getElementById(id);
+    if (url) el.href = url;
+    else { el.setAttribute("aria-disabled", "true"); el.removeAttribute("href"); el.textContent = "Coming soon"; }
+  }
+  setLink("btn-mac", CONFIG.macUrl);
+  setLink("btn-win", CONFIG.winUrl);
+
+  // Put the visitor's platform first and highlight it
+  const ua = navigator.userAgent;
+  const os = /Mac/i.test(ua) ? "mac" : /Win/i.test(ua) ? "win" : null;
+  if (os) {
+    const card = document.querySelector('.dl[data-os="' + os + '"]');
+    card.classList.add("recommended");
+    card.parentElement.prepend(card);
+  }
+</script>
+</body>
+</html>
